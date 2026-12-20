@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gracias por hacerme sentir en casa ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fbf7f1;
+    color: #514139;
+    line-height: 1.8;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px;
+    background: linear-gradient(135deg, #f1dfd5, #fffaf4, #eadbd0);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 12px;
+    color: #a16e65;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 75px);
+    line-height: 1.15;
+    font-weight: normal;
+    margin: 30px 0;
+    color: #704e48;
+}
+
+.hero p {
+    font-size: 19px;
+    color: #77665d;
+    margin-bottom: 35px;
+}
+
+button, .button {
+    background: #a8756c;
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+button:hover, .button:hover {
+    background: #80554f;
+    transform: translateY(-3px);
+}
+
+.heart {
+    font-size: 28px;
+    color: #b9857a;
+    margin: 25px 0;
+}
+
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 50px 22px;
+}
+
+section {
+    margin-bottom: 100px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: #ae796e;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+h2 {
+    font-size: 38px;
+    font-weight: normal;
+    color: #79564e;
+    margin-top: 10px;
+}
+
+.card {
+    background: #fffdfa;
+    padding: 40px;
+    border: 1px solid #eadfd5;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(80, 55, 40, .05);
+}
+
+.card p {
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.family-card {
+    background: #fffdfa;
+    border: 1px solid #eadfd5;
+    border-radius: 12px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.family-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(80, 55, 40, .08);
+}
+
+.family-card .icon {
+    font-size: 28px;
+    color: #b98c67;
+    margin-bottom: 12px;
+}
+
+.family-card h3 {
+    color: #92675e;
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.family-card p {
+    color: #776a62;
+    font-size: 15px;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.quote {
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 23px;
+    font-style: italic;
+    color: #936c62;
+}
+
+.special {
+    background: linear-gradient(135deg, #f0dfd6, #f9eee7);
+    padding: 55px 30px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.special h2 {
+    margin-bottom: 20px;
+}
+
+.special p {
+    max-width: 650px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.hidden-message {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin: 25px auto 0;
+    border-radius: 10px;
+    max-width: 650px;
+    color: #79564e;
+}
+
+.hidden-message.show {
+    display: block;
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.final {
+    text-align: center;
+    padding: 65px 25px;
+    background: #76564f;
+    color: #fffaf5;
+    border-radius: 14px;
+}
+
+.final h2 {
+    color: white;
+    margin-bottom: 25px;
+}
+
+.final p {
+    max-width: 680px;
+    margin: 15px auto;
+    font-size: 18px;
+}
+
+.signature {
+    margin-top: 35px !important;
+    font-style: italic;
+    font-size: 22px !important;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9c8980;
+    font-size: 12px;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s;
+}
+
+.fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 650px) {
+    .family-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Un pequeño detalle de corazón</div>
+
+        <div class="heart">♡ ✦ ♡</div>
+
+        <h1>Gracias por hacerme sentir en casa</h1>
+
+        <p>
+            Hay familias que te reciben con los brazos abiertos
+            y que, sin darse cuenta, terminan convirtiéndose
+            en una parte muy especial de tu vida.
+        </p>
+
+        <a href="#carta" class="button">Tengo algo que deciros</a>
+
+        <div class="heart">♡</div>
+    </div>
+</header>
+
+<main>
+
+<section id="carta" class="fade">
+    <div class="section-title">
+        <span>Antes de nada</span>
+        <h2>Unas palabras de corazón</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            No sabía muy bien cómo empezar esta pequeña sorpresa,
+            porque hay sentimientos que a veces cuesta explicar
+            con palabras. Pero tenía ganas de dedicaros un momento
+            y daros las gracias por todo.
+        </p>
+
+        <p>
+            Desde que empecé a compartir tiempo con vosotros,
+            me habéis tratado de una manera que valoro muchísimo.
+            Siempre he encontrado cariño, confianza, cercanía
+            y, sobre todo, una sensación muy bonita: sentirme
+            bienvenido.
+        </p>
+
+        <p>
+            Quiero agradeceros que me recibáis tan bien,
+            que os preocupéis por mí, que me cuidéis y que
+            hagáis que cada vez que estoy con vosotros me
+            sienta cómodo y tranquilo.
+        </p>
+
+        <p>
+            Puede parecer algo normal, pero para mí significa
+            muchísimo. Porque una cosa es visitar una casa
+            y otra muy diferente es sentir que tienes un
+            pequeño lugar dentro de ella.
+        </p>
+
+        <p>
+            Y vosotros habéis conseguido precisamente eso.
+            Nunca me hacéis sentir como alguien de fuera.
+            Con vuestros gestos y vuestra manera de tratarme,
+            conseguís que me sienta uno más.
+        </p>
+
+        <p>
+            Por eso quería dedicaros estas palabras.
+            Porque no quiero acostumbrarme a vuestro cariño
+            hasta el punto de olvidarme de agradecerlo.
+        </p>
+    </div>
+</section>
+
+<section class="fade">
+    <div class="section-title">
+        <span>Para cada uno de vosotros</span>
+        <h2>Un agradecimiento especial</h2>
+    </div>
+
+    <div class="family-grid">
+
+        <div class="family-card">
+            <div class="icon">✧</div>
+            <h3>Para la abuela</h3>
+            <p>
+                Quiero darte las gracias por tu cariño, por tu
+                cercanía y por esa manera tan bonita de hacer
+                que uno se sienta bienvenido. Aprecio mucho
+                cada pequeño gesto, cada conversación y cada
+                momento compartido. Son detalles que quizá
+                parecen sencillos, pero que hacen que estar
+                con vosotros sea todavía más especial.
+                Gracias por tratarme tan bien y por hacerme
+                sentir parte de la familia.
+            </p>
+        </div>
+
+        <div class="family-card">
+            <div class="icon">✧</div>
+            <h3>Para el abuelo</h3>
+            <p>
+                Gracias por recibirme siempre con tanta
+                naturalidad y por hacer que me sienta cómodo
+                cuando estoy con vosotros. Valoro mucho
+                tu cercanía y todos esos momentos en los
+                que compartimos tiempo. Quiero que sepas
+                que me alegra poder formar parte de esos
+                ratitos familiares y que agradezco de verdad
+                el trato tan bueno que tienes conmigo.
+            </p>
+        </div>
+
+        <div class="family-card">
+            <div class="icon">♡</div>
+            <h3>Para papi</h3>
+            <p>
+                Gracias por la confianza, por tu forma de
+                tratarme y por hacer que me sienta tan a gusto
+                cuando estoy en vuestra casa. Agradezco mucho
+                que me recibas con tanta naturalidad y que
+                me hagas sentir que puedo estar tranquilo
+                y ser yo mismo. Quizá no lo diga muchas veces,
+                pero me doy cuenta de todos esos detalles
+                y los valoro muchísimo.
+            </p>
+        </div>
+
+        <div class="family-card">
+            <div class="icon">♡</div>
+            <h3>Para mami</h3>
+            <p>
+                Gracias por preocuparte, por cuidarme y por
+                estar pendiente de que me encuentre bien.
+                Se nota muchísimo cuando alguien te trata
+                con cariño de verdad, y yo ese cariño lo
+                siento contigo. Gracias por cada detalle,
+                por cada gesto y por hacer que siempre
+                me sienta tan bien recibido. Me llevo
+                muchísimo cariño de tu parte.
+            </p>
+        </div>
+
+        <div class="family-card wide">
+            <div class="icon">✦</div>
+            <h3>Para su hermana</h3>
+            <p>
+                Gracias por tu manera de ser conmigo,
+                por los momentos compartidos y por hacer
+                que todo resulte tan natural. Me alegra
+                poder compartir ratos con vosotros,
+                reírnos y disfrutar de esos momentos
+                familiares. También quiero agradecerte
+                que me hagas sentir cómodo y que pueda
+                estar con vosotros siendo yo mismo.
+                Te he cogido mucho cariño y quería
+                que también tuvieras tu pequeño espacio
+                en esta sorpresa.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="fade">
+    <div class="section-title">
+        <span>Algo que quiero que sepáis</span>
+        <h2>Los pequeños detalles importan</h2>
+    </div>
+
+    <div class="card">
+        <p>
+            A veces me quedo pensando en todas esas pequeñas
+            cosas que hacéis sin darles demasiada importancia:
+            preguntarme cómo estoy, preocuparos por mí,
+            recibirme con una sonrisa, incluirme en vuestros
+            planes o simplemente hacerme un hueco.
+        </p>
+
+        <p>
+            Son cosas que se van acumulando y que terminan
+            significando muchísimo. Porque al final no son
+            los grandes regalos ni los momentos extraordinarios
+            los que hacen que una persona se sienta querida.
+            Muchas veces son los gestos más sencillos.
+        </p>
+
+        <p>
+            Y vosotros tenéis muchos de esos gestos.
+            Por eso quiero que sepáis que me doy cuenta,
+            que los valoro y que me hacen sentir muy afortunado.
+        </p>
+
+        <p>
+            Gracias por no hacerme sentir que estoy de más,
+            por darme confianza y por conseguir que estar
+            con vosotros sea algo que me haga ilusión.
+        </p>
+    </div>
+</section>
+
+<section class="fade">
+    <div class="special">
+        <div class="heart">♡</div>
+        <h2>Hay algo más que quiero deciros...</h2>
+
+        <p>
+            He preparado unas últimas palabras que también
+            quería compartir con vosotros.
+        </p>
+
+        <br>
+
+        <button id="revealBtn">
+            Descubrir mensaje
+        </button>
+
+        <div class="hidden-message" id="hiddenMessage">
+            <p>
+                No quiero que penséis que doy por hecho
+                nada de lo que hacéis por mí. Cada vez que
+                me recibís con cariño, cada vez que os
+                preocupáis y cada vez que me hacéis sentir
+                uno más, me llevo algo bonito conmigo.
+            </p>
+
+            <p>
+                Os he cogido muchísimo cariño y espero
+                que sepáis que también podéis contar
+                conmigo. Gracias por haberme abierto
+                las puertas de vuestra casa y por haberme
+                hecho un huequito en vuestra familia.
+            </p>
+
+            <p>
+                De verdad, gracias por ser así conmigo.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="fade">
+    <div class="final">
+        <div class="heart">♡ ✦ ♡</div>
+
+        <h2>Una familia también se siente</h2>
+
+        <p>
+            Y vosotros habéis conseguido que me sienta
+            parte de la vuestra.
+        </p>
+
+        <p>
+            Gracias por abrirme las puertas de vuestra casa,
+            pero sobre todo por abrirme las puertas con tanto
+            cariño. Ojalá podamos seguir compartiendo
+            muchísimos momentos, conversaciones, risas
+            y recuerdos.
+        </p>
+
+        <p>
+            No sé si os digo todo esto tantas veces como
+            debería, pero quería que quedara escrito
+            para que supierais lo importantes que son
+            para mí todas esas cosas que hacéis.
+        </p>
+
+        <p class="signature">
+            Con muchísimo cariño y agradecimiento. ❤️
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    HECHO CON CARIÑO · GRACIAS POR HACERME SENTIR EN CASA
+</footer>
+
+<script>
+const revealBtn = document.getElementById("revealBtn");
+const hiddenMessage = document.getElementById("hiddenMessage");
+
+revealBtn.addEventListener("click", function() {
+    hiddenMessage.classList.toggle("show");
+
+    if (hiddenMessage.classList.contains("show")) {
+        revealBtn.textContent = "Ocultar mensaje";
+    } else {
+        revealBtn.textContent = "Descubrir mensaje";
+    }
+});
+
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".fade").forEach(function(section) {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
